@@ -1,9 +1,8 @@
 const leftNums = [];
 const rightNums = [];
 let answer = 0;
-let answer2 = 0;
 
-fetch("data.txt")
+fetch("day-1-data.txt")
 	.then((response) => response.text())
 	.then((data) => {
 		const lines = data.split("\n");
@@ -14,8 +13,7 @@ fetch("data.txt")
 			rightNums.push(parseInt(right));
 			if (index === lines.length - 1) {
 				answer = findDifference();
-				answer2 = findSimilarity();
-				console.log(answer2);
+				console.log(answer);
 			}
 		});
 	})
@@ -37,14 +35,4 @@ function findDifference() {
 		}
 	}
 	return diff;
-}
-
-function findSimilarity() {
-	let similarity = 0;
-	for (let i = 0; i < leftNums.length; i++) {
-		console.log("hi");
-		const count = rightNums.filter((item) => item === leftNums[i]).length;
-		similarity += leftNums[i] * count;
-	}
-	return similarity;
 }
