@@ -5,7 +5,7 @@ fetch("day-6-data.txt")
 	.then((data) => {
 		const lines = data.split("\n");
 		for (const line of lines) {
-			charsInLine = line.split("");
+			let charsInLine = line.split("");
 			console.log(charsInLine, "chars");
 			map.push(charsInLine);
 			// console.log("mapORIG", map);
@@ -75,7 +75,6 @@ fetch("day-6-data.txt")
 		for (let y = 0; y < map.length; y++) {
 			for (let x = 0; x < map[y].length; x++) {
 				if (map[y][x] === "X") {
-					debugger;
 					map[y][x] = "#";
 					console.log(x + 1, y + 1);
 					console.log(map);
