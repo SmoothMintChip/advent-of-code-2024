@@ -25,6 +25,7 @@ for (let blink = 0; blink < 25; blink++) {
 	data = newData;
 	newData = [];
 	console.log("blink number: ", blink);
+	console.log("length", data.length);
 }
 // console.log(data);
 console.log(data.length, "GRAND TOTAL");
